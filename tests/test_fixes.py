@@ -67,7 +67,7 @@ def test_cut_off_answer_is_marked_and_not_cached(monkeypatch, events):
 
 
 @pytest.mark.parametrize("events", [
-    [delta("DG1 is in Business Bay."), "[DONE]"],
+    [delta("DG1 is in Business Bay.", "end_turn"), "[DONE]"],  # a provider's own finish reason
     [delta("DG1 is in Business Bay.", "stop")],
 ])
 def test_complete_answer_is_cached(monkeypatch, events):

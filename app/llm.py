@@ -265,7 +265,7 @@ class OpenRouterClient:
                     reason = choices[0].get("finish_reason")
                     if reason == "stop":
                         finished = True
-                    elif reason:  # "length", "error", "content_filter": the answer is incomplete
+                    elif reason in ("length", "error", "content_filter"):  # the answer is incomplete
                         errors.append(f"{model}: stopped early ({reason})")
                         failed = True
                     text = think.feed((choices[0].get("delta") or {}).get("content") or "")
